@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* iPhone safe-area + stable viewport height (no 100vh jump). */
+.page-shell {
+  min-height: 100dvh;
+  padding-left: max(1rem, env(safe-area-inset-left));
+  padding-right: max(1rem, env(safe-area-inset-right));
+  padding-bottom: max(1rem, env(safe-area-inset-bottom));
+}
+
+/* Prevent iOS Safari zoom on form fields (needs >=16px). */
+.ios-input {
+  font-size: 16px;
+}
+
+@media (min-width: 640px) {
+  .ios-input {
+    font-size: 14px;
+  }
+}
+
+/* Page transitions are handled by Framer Motion in PageTransition.tsx. .page-shell is kept for layout. */
+
+/* Premium nav card interactions */
+.nav-card {
+  position: relative;
+  transform-origin: center;
+  transition:
+    transform 0.18s ease-out,
+    box-shadow 0.18s ease-out,
+    border-color 0.18s ease-out,
+    background-color 0.18s ease-out;
+}
+
+.nav-card:hover {
+  transform: translateY(-2px) scale(1.02) rotateX(3deg) rotateY(-1deg);
+  box-shadow: 0 18px 45px rgba(15, 23, 42, 0.9);
+}
+
+.nav-card:active {
+  transform: translateY(0) scale(0.97) rotateX(0deg) rotateY(0deg);
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.85);
+}
+
+.nav-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(circle at top, rgba(244, 114, 182, 0.16), transparent 55%);
+  opacity: 0;
+  transition: opacity 0.2s ease-out;
+  pointer-events: none;
+}
+
+.nav-card:hover::before {
+  opacity: 1;
+}
+
+/* Micro interactions for glass buttons */
+.btn-glass {
+  transition:
+    transform 0.16s ease-out,
+    box-shadow 0.16s ease-out,
+    filter 0.16s ease-out;
+}
+
+.btn-glass:active {
+  transform: scale(0.96) translateY(1px);
+  filter: brightness(0.97);
+}

@@ -1,0 +1,27 @@
+## Firebase App Hosting configuration for StudyMate AI (Next.js).
+##
+## Notes:
+## - Secrets should be stored in Secret Manager (recommended).
+## - Public Firebase config values are safe to expose and must use NEXT_PUBLIC_ prefix.
+##
+## Docs: https://firebase.google.com/docs/app-hosting/configure
+
+env:
+  # Server-only secret (required for AI routes)
+  - variable: OPENAI_API_KEY
+    secret: OPENAI_API_KEY
+
+  # Firebase Web SDK public config (required for Firestore in browser)
+  - variable: NEXT_PUBLIC_FIREBASE_API_KEY
+    value: "AIzaSyDhQ2vs7hGgJaL2OGt3saVZxJXiZ0UsEdE"
+  - variable: NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN
+    value: "flutter-ai-playground-936cc.firebaseapp.com"
+  - variable: NEXT_PUBLIC_FIREBASE_PROJECT_ID
+    value: "flutter-ai-playground-936cc"
+  - variable: NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET
+    value: "flutter-ai-playground-936cc.appspot.com"
+  - variable: NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID
+    value: "264965955597"
+  - variable: NEXT_PUBLIC_FIREBASE_APP_ID
+    value: "1:264965955597:web:96a49818ceb4238929b544"
+
